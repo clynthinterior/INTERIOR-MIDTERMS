@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VCT Hub — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img1.png" alt="VCT Logo" class="logo"/>
+        <span class="brand-title">VCT HUB</span>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-link" onclick="go('index.html')">Home</button>
+        <button class="nav-link" onclick="go('teams.html')">Teams</button>
+        <button class="nav-link" onclick="go('merch.html')">Merch</button>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-outline" onclick="openSubscribe()">Subscribe</button>
+        <button class="btn btn-primary" onclick="go('merch.html')">Shop Merch</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Valorant Champions Tour — Hub</h1>
+          <p class="lead">News, rosters, and official merch.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="go('teams.html')">View Teams</button>
+            <button class="btn btn-ghost" onclick="go('merch.html')">Browse Merch</button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="img5.jpg" alt="Esports crowd" />
+        </div>
+      </div>
+    </section>
+
+    <section class="container cards-section">
+      <h2>Latest from VCT</h2>
+      <div class="cards">
+        <article class="card" onclick="openArticle('Masters Recap','VCT Masters recap: top plays and highlights.')">
+          <img src="img6.jpg" alt="masters" />
+          <div class="card-body">
+            <h3>Masters: Recap</h3>
+            <p>Recap of the Masters event with highlight plays and MVPs.</p>
+          </div>
+        </article>
+
+        <article class="card" onclick="openArticle('Rosters Update','New signings and roster swaps across the circuit.')">
+          <img src="img2.jpg" alt="roster" />
+          <div class="card-body">
+            <h3>Roster Moves</h3>
+            <p>Important player transfers this season — who moved where.</p>
+          </div>
+        </article>
+
+        <article class="card" onclick="openArticle('Merch Drop','Limited edition jerseys now live in the shop.')">
+          <img src="img4.jpg" alt="merch" />
+          <div class="card-body">
+            <h3>Merch Drop</h3>
+            <p>Limited edition jersey drops — grab yours before sold out.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h4>Teams</h4>
+          <p class="stat-value">24</p>
+        </div>
+        <div class="stat-card">
+          <h4>Events</h4>
+          <p class="stat-value">12</p>
+        </div>
+        <div class="stat-card">
+          <h4>Merch Items</h4>
+          <p class="stat-value">48</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> VCT Hub — Fan site (not official)</div>
+      <div class="footer-links">
+        <a href="#" onclick="openPrivacy()">Privacy</a>
+        <a href="#" onclick="openTerms()">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for article -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-body"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

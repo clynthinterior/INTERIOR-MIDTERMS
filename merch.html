@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VCT Hub — Merch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img1.png" alt="VCT Logo" class="logo"/>
+        <span class="brand-title">VCT HUB</span>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-link" onclick="go('index.html')">Home</button>
+        <button class="nav-link" onclick="go('teams.html')">Teams</button>
+        <button class="nav-link active" onclick="go('merch.html')">Merch</button>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-outline" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container merch-page">
+    <section class="merch-hero">
+      <h1>Official Merch</h1>
+      <p>Limited drops — official VCT-inspired merchandise (fan-made demo).</p>
+    </section>
+
+    <section class="merch-grid" id="merchGrid">
+      <!-- Merch items injected by script.js -->
+    </section>
+
+    <aside id="cartPanel" class="cart-panel hidden">
+      <h3>Your Cart</h3>
+      <ul id="cartList"></ul>
+      <div class="cart-total">Total: ₱<span id="cartTotal">0</span></div>
+      <div class="cart-actions">
+        <button class="btn btn-outline" onclick="clearCart()">Clear</button>
+        <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year3"></span> VCT Hub</div>
+      <div class="footer-links">
+        <a href="#" onclick="openPrivacy()">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateMerch();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

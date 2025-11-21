@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VCT Hub — Teams</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img1.png" alt="VCT Logo" class="logo"/>
+        <span class="brand-title">VCT HUB</span>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-link" onclick="go('index.html')">Home</button>
+        <button class="nav-link active" onclick="go('teams.html')">Teams</button>
+        <button class="nav-link" onclick="go('merch.html')">Merch</button>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-outline" onclick="openSubscribe()">Subscribe</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container teams-page">
+    <section class="teams-hero">
+      <h1>Teams</h1>
+      <p>Explore team rosters and player profiles. Click a team to open roster details.</p>
+
+      <div class="team-filters">
+        <input id="searchTeam" type="search" placeholder="Search teams or players..." oninput="filterTeams()" />
+        <select id="regionFilter" onchange="filterTeams()">
+          <option value="all">All Regions</option>
+          <option value="na">North America</option>
+          <option value="eu">Europe</option>
+          <option value="apac">APAC</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="team-grid" id="teamGrid">
+      <!-- Team cards injected by script.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year2"></span> VCT Hub</div>
+      <div class="footer-links">
+        <a href="#" onclick="openPrivacy()">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Roster Modal -->
+  <div id="rosterModal" class="modal hidden">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeRoster()">✕</button>
+      <h3 id="rosterTitle">Roster</h3>
+      <div id="rosterBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // initialize teams UI
+    document.addEventListener('DOMContentLoaded', () => {
+      populateTeams();
+    });
+  </script>
+</body>
+</html>
